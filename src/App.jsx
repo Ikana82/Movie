@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import './App.css';
-import backgroundImage from './assets/background1.jpg';
+import backgroundImage from './assets/sedang.jpg';
 
 function App() {
   const [count, setCount] = useState(0);
@@ -8,13 +8,15 @@ function App() {
   return (
     <>
       {/* Background */}
-      <div className="relative min-h-screen bg-black text-white"
-            style={{ backgroundImage: `url(${backgroundImage})` }}
->        
+      <div
+        className="relative min-h-screen bg-black text-white bg-center bg-contain bg-cover bg-no-repeat"
+        style={{ backgroundImage: `url(${backgroundImage})` }}
+      >
         {/* Header */}
         <header className="fixed w-full px-6 md:px-20 py-4 md:py-6 flex justify-between items-center z-10">
           <img
-            src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Logonetflix.png" alt="Netflix Logo"
+            src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Logonetflix.png"
+            alt="Netflix Logo"
             className="h-8 md:h-10 object-contain"
           />
 
@@ -30,7 +32,7 @@ function App() {
         </header>
 
         {/* Main Content */}
-        <main className="w-full max-w-3xl mx-auto flex w-medium flex-col justify-center items-center text-center px-4 min-h-screen pt-8">
+        <main className="max-w-3xl mx-auto flex w-full flex-col justify-center items-center text-center px-4 min-h-screen">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
             Unlimited movies, TV shows, and more
           </h1>
@@ -41,10 +43,14 @@ function App() {
             Ready to watch? Enter your email to create or restart your membership.
           </p>
 
-          <form className="w-full max-w-xl flex flex-col sm:flex-row gap-3">
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            className="w-full max-w-xl flex flex-col sm:flex-row gap-3"
+          >
             <input
-              type="email" placeholder="Email address"
-              className="flex-1 px-4 py-3 rounded  bg-zinc-950/50 text-white placeholder-gray-400 border border-gray-400"
+              type="email"
+              placeholder="Email address"
+              className="flex-1 px-4 py-3 rounded bg-zinc-950/50 text-white placeholder-gray-400 border border-gray-400"
             />
             <button
               type="submit"
@@ -54,6 +60,8 @@ function App() {
             </button>
           </form>
         </main>
+
+
       </div>
     </>
   );
