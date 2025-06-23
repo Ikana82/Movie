@@ -25,26 +25,34 @@ const reasons = [
 
 const Reason = () => {
   return (
-    <section className="w-full px-4 sm:px-6 lg:px-20 py-10 bg-black text-white">
-      <h2 className="font-bold text-2xl py-6">More Reasons to Join</h2>
+   <> 
+    <div className="w-full px-4 sm:px-6 lg:px-20 py-10 bg-black text-white">
+      <h2 className="font-bold text-xl md:text-2xl mb-8">More Reasons to Join</h2>
 
-      <div className="min-h-[250px] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {reasons.map((item, index) => (
           <div
             key={index}
-            className="relative bg-gradient-to-br from-[#1c1c3b] to-[#320e3b] p-6 rounded-xl"
+            className="relative bg-gradient-to-br from-[#1c1c3b] to-[#320e3b] p-6 rounded-xl h-full flex flex-col justify-between"
           >
-            <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-            <p className="text-sm text-gray-300 font-semibold">{item.desc}</p>
+            <div>
+              <h3 className="text-lg md:text-xl font-bold mb-2">{item.title}</h3>
+              <p className="text-sm text-gray-300 font-medium">{item.desc}</p>
+            </div>
 
-            {/* Icon pojok kanan bawah */}
-            <div className="absolute bottom-4 right-4 pt-10 rounded-2xl">
-              <img src={item.icon} alt="icon" className="w-12 h-12" />
+            {/* Icon bottom right */}
+            <div className="mt-6 self-end">
+              <img
+                src={item.icon}
+                alt="icon"
+                className="w-12 h-12 object-contain"
+              />
             </div>
           </div>
         ))}
       </div>
-    </section>
+    </div>
+   </> 
   );
 };
 
