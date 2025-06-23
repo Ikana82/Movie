@@ -28,7 +28,7 @@ const FaqAccordion = () => {
 
   return (
     <>
-    <div className="relative w-full md:px-21 pb-6 md:py-7 bg-black text-white">
+    <div className="relative w-full px-4 sm:px-6 lg:px-21 py-10 mx-auto bg-black text-white">
           
         <div className="font-bold text-2xl py-6">
             Frequently Asked Questions

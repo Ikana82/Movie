@@ -3,7 +3,7 @@ import React from 'react'
 function Membership() {
   return (
     <>
-        <div className="relative w-full md:px-21 pb-10 md:py-10 bg-black text-white ">
+        <div className="relative w-full px-4 sm:px-6 lg:px-20 py-10 mx-auto bg-black text-white ">
          <div className="relative z-10 max-w-3xl mx-auto flex w-full flex-col justify-center text-center items-center">
             <p className="w-full md:text-xl mb-4 max-w-2xl pt-6 "> 
                 Ready to watch? Enter your email to create or restart your membership.
