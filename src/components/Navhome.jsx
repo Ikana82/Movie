@@ -10,6 +10,7 @@ import {
   faCircleInfo,
 } from "@fortawesome/free-solid-svg-icons";
 import { faCircleQuestion, faUser } from '@fortawesome/free-regular-svg-icons';
+import Acara from './Acara';
 
 function Navhome() {
   const [showMenu, setShowMenu] = useState(false);
@@ -96,8 +97,7 @@ function Navhome() {
         className="relative w-full h-screen flex items-end justify-start bg-cover bg-center"
         style={{
           backgroundImage: "url('https://image.tmdb.org/t/p/original/pQYHouPsDw32FhDLr7E3jmw0WTk.jpg')"
-        }}
-      >
+        }}>
         {/* Overlay Gradient */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10"></div>
         
@@ -121,6 +121,9 @@ function Navhome() {
           </div>
         </div>
       </section>
+
+        <Acara />
+
     </>
   );
 }
