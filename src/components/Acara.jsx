@@ -39,9 +39,9 @@ function Acara() {
   };
 
   return (
-    <div className="px-6 pt-6 space-y-8 text-white">
+    <div className="pt-6 space-y-8 text-white z-30">
       <div className="space-y-3 group relative">
-        <h2 className="text-lg font-semibold">Acara TV Trending Minggu Ini</h2>
+        <h2 className="text-lg font-semibold pl-12">Acara TV Trending Minggu Ini</h2>
 
         {/* Tombol Prev */}
         <button

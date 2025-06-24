@@ -94,7 +94,7 @@ function Navhome() {
 
       {/* Hero Section */}
       <section
-        className="relative w-full h-screen flex items-end justify-start bg-cover bg-center"
+        className="relative w-full  min-h-screen flex items-end justify-start bg-cover bg-center"
         style={{
           backgroundImage: "url('https://image.tmdb.org/t/p/original/pQYHouPsDw32FhDLr7E3jmw0WTk.jpg')"
         }}>
@@ -102,14 +102,14 @@ function Navhome() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10"></div>
         
         {/* Text Content */}
-        <div className="relative z-20 p-8 md:p-16 max-w-2xl">
+        <div className="relative z-20 p-8 md:p-16 max-w-2xl ">
           <h1 className="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">
             THE <br /> PENTHOUSE
           </h1>
           <p className="text-sm md:text-base text-gray-300 mb-6 max-w-md">
             Para penghuni apartemen termegah di Seoul...
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 pb-16">
             <button className="bg-white text-black font-semibold py-2 px-6 rounded flex items-center gap-2">
               <FontAwesomeIcon icon={faCirclePlay} className="text-sm" />
               Putar
@@ -122,7 +122,7 @@ function Navhome() {
         </div>
       </section>
 
-        <Acara />
+        <Acara/>
 
     </>
   );
