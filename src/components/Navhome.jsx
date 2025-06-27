@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faMagnifyingGlass,
@@ -98,12 +99,12 @@ function Navhome() {
                   Pusat Bantuan
                 </a> */}
                 <hr className="border-gray-600" />
-                <a
-                  href="#"
-                  className="flex flex-col items-center gap-2 px-4 py-2 hover:bg-gray-800 text-center"
-                >
-                  Keluar
-                </a>
+                <Link
+                    to="/nav"
+                    className="flex flex-col items-center gap-2 px-4 py-2 hover:bg-gray-800 text-center"
+                  >
+                    Keluar
+                </Link>
               </div>
             )}
           </div>

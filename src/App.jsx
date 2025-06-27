@@ -1,24 +1,16 @@
-import FaqAccordion from "./components/FaqAccordion";
-import Footer from "./components/Footer";
-import Membership from "./components/Membership";
-import Nav from "./components/Nav"
-import Navhome from "./components/Navhome";
-import Reason from "./components/Reason";
-import Trends from "./components/Trends"
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navhome from './components/Navhome';
+import Nav from './components/Nav';
 
-const App = ()=> {
+function App() {
   return (
-    <div>
-      <Navhome />
-      {/* <Nav />
-      <Trends />
-      <Reason />
-      <FaqAccordion/>
-      <Membership/>
-      <Footer/> */}
-   
-    </div>
-  )
+    <Router>
+      <Routes>
+        <Route path="/" element={<Navhome />} />
+        <Route path="/nav" element={<Nav />} />
+      </Routes>
+    </Router>
+  );
 }
 
 export default App;
