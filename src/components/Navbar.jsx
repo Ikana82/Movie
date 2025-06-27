@@ -1,9 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import React, { useState, useRef, useEffect } from "react";
+import { NavLink, Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faMagnifyingGlass,
-  faCaretDown
+  faCaretDown,
 } from "@fortawesome/free-solid-svg-icons";
 
 function Navbar() {
@@ -20,8 +20,8 @@ function Navbar() {
       }
     }
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
@@ -36,10 +36,13 @@ function Navbar() {
   }, []);
 
   return (
-    <div className={`fixed top-0 left-0 w-full z-50 px-6 py-4 flex items-center justify-between transition-colors duration-300 ${
-      scrolled ? 'bg-black shadow' : 'bg-gradient-to-b from-black/90 to-transparent'
-    }`}>
-      
+    <div
+      className={`fixed top-0 left-0 w-full z-50 px-6 py-4 flex items-center justify-between transition-colors duration-300 ${
+        scrolled
+          ? "bg-black shadow"
+          : "bg-gradient-to-b from-black/90 to-transparent"
+      }`}
+    >
       {/* Left Section */}
       <div className="flex items-center space-x-6 mx-7">
         <Link to="/">
@@ -56,21 +59,34 @@ function Navbar() {
               to="/"
               className={({ isActive }) =>
                 isActive
-                  ? 'font-bold text-white hover:text-gray-300'
-                  : 'text-white hover:text-gray-300'
+                  ? "font-bold text-white hover:text-gray-300"
+                  : "text-white hover:text-gray-300"
               }
             >
               Beranda
             </NavLink>
           </li>
           <li>
-            <a href="#" className="hover:text-gray-300">Acara TV</a>
+            <a href="#" className="hover:text-gray-300">
+              Acara TV
+            </a>
           </li>
           <li>
-            <a href="#" className="hover:text-gray-300">Film</a>
+            <a href="#" className="hover:text-gray-300">
+              Film
+            </a>
           </li>
           <li>
-            <a href="#" className="hover:text-gray-300">Daftar Saya</a>
+            <NavLink
+              to="/DaftarSaya"
+              className={({ isActive }) =>
+                isActive
+                  ? "font-bold text-white hover:text-gray-300"
+                  : "text-white hover:text-gray-300"
+              }
+            >
+              Daftar Saya
+            </NavLink>
           </li>
         </ul>
       </div>
@@ -78,7 +94,10 @@ function Navbar() {
       {/* Right Section */}
       <div className="flex items-center space-x-4 text-white relative mx-7">
         <Link to="/search">
-          <FontAwesomeIcon icon={faMagnifyingGlass} className="w-6 h-6 hover:text-gray-300" />
+          <FontAwesomeIcon
+            icon={faMagnifyingGlass}
+            className="w-6 h-6 hover:text-gray-300"
+          />
         </Link>
 
         <div className="relative" ref={dropdownRef}>

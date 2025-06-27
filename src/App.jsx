@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Navhome from './page/Home';
 import Nav from './components/Nav';
+import DaftarSaya from './page/DaftarSaya';
 import Search from './page/Search';
 
 // Komponen wrapper untuk akses location di dalam Router
@@ -21,12 +22,16 @@ function AppContent() {
 
   return (
     <>
-      {shouldShowNavbar && <Navbar />}
-      <Routes>
-        <Route path="/" element={<Navhome />} />
-        <Route path="/nav" element={<Nav />} />
-        <Route path="/search" element={<Search />} />
-      </Routes>
+      <div className="bg-black">
+        {shouldShowNavbar && <Navbar />}
+        <Routes>
+          <Route path="/" element={<Navhome />} />
+          <Route path="/nav" element={<Nav />} />
+          <Route path="/search" element={<Search />} />
+          <Route path="/daftarsaya" element={<DaftarSaya />} />
+        </Routes>
+      </div>
+      
     </>
   );
 }
