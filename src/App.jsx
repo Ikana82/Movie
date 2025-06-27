@@ -1,16 +1,40 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navhome from './components/Navhome';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import Navbar from './components/Navbar';
+import Navhome from './page/Home';
 import Nav from './components/Nav';
-import Search from './page/Search'; // pastikan path ini benar
+import Search from './page/Search';
+
+// Komponen wrapper untuk akses location di dalam Router
+function AppContent() {
+  const location = useLocation();
+
+  // Tambahkan path yang tidak ingin tampilkan navbar
+  const hideNavbarOn = ['/nav'];
+
+  const shouldShowNavbar = !hideNavbarOn.includes(location.pathname);
+
+  useEffect(() => {
+    // Scroll ke atas setiap pindah halaman (opsional)
+    window.scrollTo(0, 0);
+  }, [location]);
+
+  return (
+    <>
+      {shouldShowNavbar && <Navbar />}
+      <Routes>
+        <Route path="/" element={<Navhome />} />
+        <Route path="/nav" element={<Nav />} />
+        <Route path="/search" element={<Search />} />
+      </Routes>
+    </>
+  );
+}
 
 function App() {
   return (
     <Router>
-      <Routes>
-        <Route path="/" element={<Navhome />} />
-        <Route path="/nav" element={<Nav />} />
-        <Route path="/search" element={<Search />} /> {/* ✅ Tambahkan ini */}
-      </Routes>
+      <AppContent />
     </Router>
   );
 }

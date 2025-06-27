@@ -44,26 +44,26 @@ function Search() {
   }, [query]);
 
   return (
-    <div className="w-full max-w-screen-xl mx-auto px-4 md:px-8 mt-6 text-white overflow-x-hidden">
-      <div className="bg-[#1f1f27] flex items-center gap-4 p-4 rounded-xl shadow-lg">
-        <FontAwesomeIcon icon={faMagnifyingGlass} className="text-gray-400 text-lg" />
+    <div className="w-full max-w-screen-xl mx-auto px-4 md:px-8 pt-24 text-white overflow-x-hidden">
+      <div className="bg-[#1f1f27] flex items-center gap-3 px-3 py-2 rounded-md shadow border border-gray-600 w-full max-w-lg mx-auto">
+        <FontAwesomeIcon icon={faMagnifyingGlass} className="text-gray-400 text-sm" />
         <input
           type="text"
           placeholder="Movies, shows and more"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full font-medium text-xl pl-2 bg-transparent outline-none text-white placeholder-gray-400"
+          className="w-full font-medium text-base bg-transparent outline-none text-white placeholder-gray-400"
         />
       </div>
 
       {query && (
         <div className="py-10">
-          <h2 className="text-2xl font-semibold mb-6 ml-2 md:ml-0">
-            Search Results for: <span className="text-blue-400">"{query}"</span>
+          <h2 className="text-lg md:text-xl font-medium mb-6 ml-2 md:ml-0 tracking-wide">
+            Search Results for: <span className="text-blue-400 italic">"{query}"</span>
           </h2>
 
           {isLoading ? (
-            <p className="text-gray-400 ml-2">Loading...</p>
+           <span className="items-center loading loading-bars loading-xl"></span>
           ) : movies.filter((m) => m.poster_path).length > 0 ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
               {movies
