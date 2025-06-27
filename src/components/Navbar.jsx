@@ -67,14 +67,28 @@ function Navbar() {
             </NavLink>
           </li>
           <li>
-            <a href="#" className="hover:text-gray-300">
+            <NavLink
+              to="/AcaraTV"
+              className={({ isActive }) =>
+                isActive
+                  ? "font-bold text-white hover:text-gray-300"
+                  : "text-white hover:text-gray-300"
+              }
+            >
               Acara TV
-            </a>
+            </NavLink>
           </li>
           <li>
-            <a href="#" className="hover:text-gray-300">
+            <NavLink
+              to="/Film"
+              className={({ isActive }) =>
+                isActive
+                  ? "font-bold text-white hover:text-gray-300"
+                  : "text-white hover:text-gray-300"
+              }
+            >
               Film
-            </a>
+            </NavLink>
           </li>
           <li>
             <NavLink

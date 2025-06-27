@@ -1,10 +1,13 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import Popup from './components/Popup';
 import Navbar from './components/Navbar';
 import Navhome from './page/Home';
 import Nav from './components/Nav';
 import DaftarSaya from './page/DaftarSaya';
 import Search from './page/Search';
+import AcaraTV from './page/AcaraTV';
+import Film from './page/Film';
 
 // Komponen wrapper untuk akses location di dalam Router
 function AppContent() {
@@ -29,6 +32,8 @@ function AppContent() {
           <Route path="/nav" element={<Nav />} />
           <Route path="/search" element={<Search />} />
           <Route path="/daftarsaya" element={<DaftarSaya />} />
+          <Route path="/acaratv" element={<AcaraTV />} />
+          <Route path="/film" element={<Film />} />
         </Routes>
       </div>
       

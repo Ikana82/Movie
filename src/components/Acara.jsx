@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import Popup from "./Popup.jsx";
+import Spinner from "../assets/tube-spinner.svg"; // ✅ Import spinner
 
 function Acara() {
   const [shows, setShows] = useState([]);
@@ -26,10 +27,12 @@ function Acara() {
     const fetchTV = async () => {
       try {
         const res = await axios.get(url, options);
-        setShows(res.data.results.slice(0, 10));
+        setTimeout(() => {
+          setShows(res.data.results.slice(0, 10));
+          setLoading(false);
+        }, 2000); // ⏱️ Delay 2 detik
       } catch (error) {
         console.error("Gagal mengambil acara TV:", error);
-      } finally {
         setLoading(false);
       }
     };
@@ -70,13 +73,13 @@ function Acara() {
   return (
     <div className="pt-6 space-y-8 text-white z-30 relative">
       <div className="space-y-3 group relative">
-        <h2 className="text-xl font-semibold pl-12">Acara TV Populer Bulan Ini</h2>
+        <h2 className="text-xl font-semibold pl-12">Acara TV Populer</h2>
 
         {/* Tombol Prev */}
         {showPrev && (
           <button
             onClick={scrollLeft}
-            className="absolute left-0 top-[36px] z-20 group-hover:flex items-center px-2 bg-gradient-to-r from-black/70 to-transparent h-28 pointer-events-auto"
+            className="absolute left-0 top-[36px] z-20 group-hover:flex items-center px-2 bg-gradient-to-r from-black/70 to-transparent h-60 pointer-events-auto"
           >
             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
@@ -87,19 +90,21 @@ function Acara() {
         {/* Scrollable Thumbnails */}
         <div
           ref={scrollRef}
-          className="flex overflow-x-auto gap-2 scrollbar-hide pr-0"
+          className="flex overflow-x-auto gap-3 scrollbar-hide pr-4 pl-12"
         >
           {loading ? (
-            <div className="w-full flex justify-center items-center h-28">Loading...</div>
+            <div className="w-full flex justify-center items-center h-60">
+              <img src={Spinner} alt="Loading..." className="w-10 h-10 animate-spin" />
+            </div>
           ) : (
             shows.map((show, index) => (
               <div
                 key={show.id}
                 onClick={() => handleShowClick(show)}
-                className="relative flex-shrink-0 w-60 h-32 rounded overflow-hidden cursor-pointer"
+                className="relative flex-shrink-0 w-40 h-60 rounded overflow-hidden cursor-pointer"
               >
                 <img
-                  src={`https://image.tmdb.org/t/p/w300${show.backdrop_path || show.poster_path}`}
+                  src={`https://image.tmdb.org/t/p/w300${show.poster_path}`}
                   alt={show.name}
                   className="w-full h-full object-cover"
                 />
@@ -124,7 +129,7 @@ function Acara() {
         {showNext && (
           <button
             onClick={scrollRight}
-            className="absolute right-0 top-[36px] z-20 group-hover:flex items-center px-2 bg-gradient-to-l from-black/70 to-transparent h-28 pointer-events-auto"
+            className="absolute right-0 top-[36px] z-20 group-hover:flex items-center px-2 bg-gradient-to-l from-black/70 to-transparent h-60 pointer-events-auto"
           >
             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />

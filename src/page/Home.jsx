@@ -1,24 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlay, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { faPlay, faPlus, faCheck } from "@fortawesome/free-solid-svg-icons";
 import Acara from "../components/Acara";
 import Footer from "../components/Footer";
+import FilmDepan from "../components/FilmDepan";
+import KoreaDrama from "../components/KoreaDrama";
+import Spinner from "../assets/tube-spinner.svg"; // ✅ Import spinner
 
 const Home = () => {
   const [movies, setMovies] = useState([]);
   const [selectedMovie, setSelectedMovie] = useState(null);
-
-  const handleAddToList = (movie) => {
-    const stored = JSON.parse(localStorage.getItem("myList")) || [];
-    const isExist = stored.find((m) => m.id === movie.id);
-    if (!isExist) {
-      const updatedList = [...stored, movie];
-      localStorage.setItem("myList", JSON.stringify(updatedList));
-      alert(`${movie.title} ditambahkan ke daftar saya.`);
-    } else {
-      alert(`${movie.title} sudah ada di daftar.`);
-    }
-  };
+  const [myList, setMyList] = useState([]);
+  const [loading, setLoading] = useState(true); // ✅ Tambahkan state loading
 
   const url =
     "https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=en-US&page=1&sort_by=popularity.desc";
@@ -37,19 +30,44 @@ const Home = () => {
       try {
         const res = await fetch(url, options);
         const data = await res.json();
-        setMovies(data.results);
-        setSelectedMovie(data.results[0]);
+        // ⏳ Delay 2 detik sebelum tampilkan hasil
+        setTimeout(() => {
+          setMovies(data.results);
+          setSelectedMovie(data.results[0]);
+          setLoading(false);
+        }, 2000);
       } catch (error) {
         console.error("Failed to fetch movies:", error);
+        setLoading(false);
       }
     };
+
+    const stored = JSON.parse(localStorage.getItem("myList")) || [];
+    setMyList(stored);
+
     fetchMovies();
   }, []);
 
-  if (!selectedMovie)
+  const handleAddToList = (movie) => {
+    const isExist = myList.find((m) => m.id === movie.id);
+    if (!isExist) {
+      const updatedList = [...myList, movie];
+      localStorage.setItem("myList", JSON.stringify(updatedList));
+      setMyList(updatedList);
+      alert(`${movie.title} ditambahkan ke daftar saya.`);
+    } else {
+      alert(`${movie.title} sudah ada di daftar.`);
+    }
+  };
+
+  // ✅ Loading UI
+  if (loading) {
     return (
-      <div className="text-white text-center py-20">Loading movies...</div>
+      <div className="flex items-center justify-center min-h-screen bg-black">
+        <img src={Spinner} alt="Loading..." className="w-12 h-12 animate-spin" />
+      </div>
     );
+  }
 
   return (
     <>
@@ -88,8 +106,15 @@ const Home = () => {
                 </button>
                 <button
                   onClick={() => handleAddToList(selectedMovie)}
-                  className="bg-white/20 text-white py-2 px-4 rounded hover:bg-white/30 transition text-xl">
-                  <FontAwesomeIcon icon={faPlus} />
+                  className="bg-white/20 text-white py-2 px-4 rounded hover:bg-white/30 transition text-xl"
+                >
+                  <FontAwesomeIcon
+                    icon={
+                      myList.find((m) => m.id === selectedMovie.id)
+                        ? faCheck
+                        : faPlus
+                    }
+                  />
                 </button>
               </div>
             </div>
@@ -119,6 +144,16 @@ const Home = () => {
       {/* Acara Section */}
       <div className="-mt-16 relative z-20">
         <Acara />
+      </div>
+
+      {/* Film Section */}
+      <div className="relative z-20 mt-4">
+        <FilmDepan />
+      </div>
+
+      {/* Korea Drama Section */}
+      <div className="relative z-20 mt-4">
+        <KoreaDrama />
       </div>
 
       {/* Footer */}
