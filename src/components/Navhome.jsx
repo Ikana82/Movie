@@ -12,6 +12,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { faCircleQuestion, faUser } from '@fortawesome/free-regular-svg-icons';
 import Acara from './Acara';
+import Search from "../page/Search";
 
 function Navhome() {
   const [showMenu, setShowMenu] = useState(false);
@@ -41,13 +42,15 @@ function Navhome() {
         
         {/* Left Section */}
         <div className="flex items-center space-x-6 mx-7">
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
-            alt="Netflix Logo"
-            className="h-6"
-          />
+          <Link to="/">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
+              alt="Netflix Logo"
+              className="h-6 hover:opacity-80 transition"
+            />
+          </Link>
           <ul className="hidden md:flex items-center space-x-6 text-sm font-medium text-white">
-            <li><a href="#" className="hover:text-gray-300">Beranda</a></li>
+            <li><Link to="/"><div className="hover:text-gray-300">Beranda</div></Link></li>
             <li><a href="#" className="hover:text-gray-300">Acara TV</a></li>
             <li><a href="#" className="hover:text-gray-300">Film</a></li>
             {/* <li><a href="#" className="hover:text-gray-300">Game</a></li>
@@ -59,9 +62,10 @@ function Navhome() {
 
         {/* Right Section */}
         <div className="flex items-center space-x-4 text-white relative mx-7">
-          <a href="#">
+          <Link to="/search">
             <FontAwesomeIcon icon={faMagnifyingGlass} className="w-6 h-6 hover:text-gray-300" />
-          </a>
+          </Link>
+          
           {/* <a href="#">
             <FontAwesomeIcon icon={faBell} className="w-6 h-6 hover:text-gray-300" />
           </a> */}
