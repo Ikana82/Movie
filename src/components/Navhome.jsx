@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faMagnifyingGlass,
@@ -14,6 +14,24 @@ import Acara from './Acara';
 
 function Navhome() {
   const [showMenu, setShowMenu] = useState(false);
+  const dropdownRef = useRef(null);
+
+  // Tutup dropdown saat klik di luar area dropdown
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target)
+      ) {
+        setShowMenu(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
     <>
@@ -31,10 +49,10 @@ function Navhome() {
             <li><a href="#" className="hover:text-gray-300">Beranda</a></li>
             <li><a href="#" className="hover:text-gray-300">Acara TV</a></li>
             <li><a href="#" className="hover:text-gray-300">Film</a></li>
-            <li><a href="#" className="hover:text-gray-300">Game</a></li>
-            <li><a href="#" className="hover:text-gray-300">Baru & Populer</a></li>
+            {/* <li><a href="#" className="hover:text-gray-300">Game</a></li>
+            <li><a href="#" className="hover:text-gray-300">Baru & Populer</a></li> */}
             <li><a href="#" className="hover:text-gray-300">Daftar Saya</a></li>
-            <li><a href="#" className="hover:text-gray-300">Telusuri menurut Bahasa</a></li>
+            {/* <li><a href="#" className="hover:text-gray-300">Telusuri menurut Bahasa</a></li> */}
           </ul>
         </div>
 
@@ -43,12 +61,12 @@ function Navhome() {
           <a href="#">
             <FontAwesomeIcon icon={faMagnifyingGlass} className="w-6 h-6 hover:text-gray-300" />
           </a>
-          <a href="#">
+          {/* <a href="#">
             <FontAwesomeIcon icon={faBell} className="w-6 h-6 hover:text-gray-300" />
-          </a>
+          </a> */}
 
           {/* Profile Dropdown */}
-          <div className="relative">
+          <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setShowMenu(!showMenu)}
               className="flex items-center gap-2 focus:outline-none"
@@ -63,7 +81,7 @@ function Navhome() {
 
             {showMenu && (
               <div className="absolute right-0 mt-2 w-48 bg-black border border-gray-700 rounded shadow-lg text-sm text-white z-50">
-                <a href="#" className="flex items-center gap-2 px-4 py-2 hover:bg-gray-800">
+                {/* <a href="#" className="flex items-center gap-2 px-4 py-2 hover:bg-gray-800">
                   <FontAwesomeIcon icon={faPencil} className="text-xs" />
                   Kelola Profil
                 </a>
@@ -78,7 +96,7 @@ function Navhome() {
                 <a href="#" className="flex items-center gap-2 px-4 py-2 hover:bg-gray-800">
                   <FontAwesomeIcon icon={faCircleQuestion} className="text-xs" />
                   Pusat Bantuan
-                </a>
+                </a> */}
                 <hr className="border-gray-600" />
                 <a
                   href="#"
@@ -94,15 +112,16 @@ function Navhome() {
 
       {/* Hero Section */}
       <section
-        className="relative w-full  min-h-screen flex items-end justify-start bg-cover bg-center"
+        className="relative w-full min-h-screen flex items-end justify-start bg-cover bg-center"
         style={{
           backgroundImage: "url('https://image.tmdb.org/t/p/original/pQYHouPsDw32FhDLr7E3jmw0WTk.jpg')"
-        }}>
+        }}
+      >
         {/* Overlay Gradient */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10"></div>
-        
+
         {/* Text Content */}
-        <div className="relative z-20 p-8 md:p-16 max-w-2xl ">
+        <div className="relative z-20 p-8 md:p-16 max-w-2xl">
           <h1 className="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">
             THE <br /> PENTHOUSE
           </h1>
@@ -122,8 +141,10 @@ function Navhome() {
         </div>
       </section>
 
-        <Acara/>
-
+      {/* Acara Section */}
+      <div className="-mt-16 relative z-30">
+        <Acara />
+      </div>
     </>
   );
 }
